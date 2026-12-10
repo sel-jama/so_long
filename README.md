@@ -4,6 +4,8 @@
 
 A small 2D game for the 42 curriculum. Navigate a tile map, pick up every collectible, and reach the exit.
 
+![A route to the exit. Collect the diamond before stepping onto the exit tile.](docs/project-diagram.svg)
+
 ## Play a sample map
 
 The checked-in Makefile targets macOS with MiniLibX. Install a C compiler, Make, and the macOS version of MiniLibX. Run from the repository root so the textures resolve.
