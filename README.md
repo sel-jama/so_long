@@ -1,29 +1,24 @@
 # So Long
 
-> C · MiniLibX · 2D tile game
+![A player crossing the sample level, collecting the diamond and reaching the door](docs/sample-map.gif)
 
-A small 2D game for the 42 curriculum. Navigate a tile map, pick up every collectible, and reach the exit.
+*The route through [map.ber](maps/map.ber), illustrated with the game’s [own sprites](textures/).*
 
-![A route to the exit. Collect the diamond before stepping onto the exit tile.](docs/project-diagram.svg)
+## Read the level
 
-## Play a sample map
+~~~text
+1111111111111
+1P0000C00E101
+1111111111111
+~~~
 
-The checked-in Makefile targets macOS with MiniLibX. Install a C compiler, Make, and the macOS version of MiniLibX. Run from the repository root so the textures resolve.
+Start at `P`. Move right along the floor (`0`), collect the diamond (`C`), then reach the door (`E`). The walls (`1`) enclose the level. [valid_path.c](valid_path.c) checks reachability before play begins.
 
-~~~bash
+## Play
+
+Build on macOS with MiniLibX, Make, and a C compiler. Run from the repository root, then use the arrow keys.
+
+~~~sh
 make
 ./so_long maps/map.ber
 ~~~
-
-Use the arrow keys to move.
-
-## Map guide
-
-| Tile | Meaning |
-| --- | --- |
-| `1` / `0` | Wall / walkable floor |
-| `P` | Player start |
-| `C` | Collectible |
-| `E` | Exit |
-
-A map needs a rectangular boundary of walls and a reachable route through the collectibles to the exit. See [`maps/`](maps/) for examples and [`valid_path.c`](valid_path.c) for the reachability check.
